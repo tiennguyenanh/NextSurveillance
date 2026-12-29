@@ -75,7 +75,7 @@ Những gì phần này không làm: không huấn luyện lại mô hình nhậ
 - Điều khiển camera xoay (PTZ)
 - Nhiều người dùng, mỗi người một quyền
 - Nhận dạng khuôn mặt và biển số
-- Card NVIDIA, với driver mới hơn (550) cho máy DVA3221
+- Nhận dạng bằng card NVIDIA
 
 Chưa có ngày cụ thể. Bạn cần gì nhất thì viết vào mục Issues.
 

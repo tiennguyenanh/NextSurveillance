@@ -75,7 +75,7 @@ What it does not do: it does not retrain the recognition model, learn new kinds 
 - Moving cameras (PTZ)
 - Several users with their own rights
 - Recognising faces and licence plates
-- NVIDIA cards, with a newer driver (550) for DVA3221 systems
+- Recognition on NVIDIA cards
 
 There are no dates yet. Tell us in Issues what you need most.
 
