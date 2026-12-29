@@ -29,7 +29,7 @@ Any NAS with an **Intel or AMD CPU (x86_64)** and **DSM 7.2 or later**.
 |---|---|---|
 | Synology with an Intel CPU and built-in graphics | DS224+, DS423+, DS220+, DS420+, DS720+, DS920+, DVA1622 | Intel GPU, or CPU |
 | Synology with an AMD CPU, or Intel without graphics | DS723+, DS923+, DS1522+, DS1621+, DS1821+ | CPU |
-| DVA3221 | | CPU, or the Intel GPU with the [separate driver](https://github.com/tiennguyenanh/dsm-intel-gpu) (test release) |
+| DVA3221 | | CPU, or the Intel GPU with the [separate driver](https://github.com/tiennguyenanh/dsm-intel-gpu) |
 | Xpenology | Your own PC or server | CPU, or Intel GPU (generations 5 to 10) when the DSM you chose has the i915 driver |
 | NAS with an ARM CPU | DS124, DS223, DS223j, DS423 | Cannot be installed |
 
@@ -105,7 +105,7 @@ The page uses plain HTTP, so do not open it to the Internet directly. Use a **VP
 Found a hole? Please report it privately: Security → Report a vulnerability.
 
 ## Detection
-- The Intel GPU (generations 5 to 10) is used when DSM has the i915 driver. DVA3221 and Xpenology on denverton need a [separate driver](https://github.com/tiennguyenanh/dsm-intel-gpu), which is a test release; without it they use the CPU.
+- The Intel GPU (generations 5 to 10) is used when DSM has the i915 driver. DVA3221 and Xpenology on denverton need a [separate driver](https://github.com/tiennguyenanh/dsm-intel-gpu), tested on one machine so far; without it they use the CPU.
 - Give each camera's **substream** as well. Without it only key frames are looked at.
 - Boxes: green = resting, red = moving, dashed yellow = movement that is not explained yet. Boxes and labels can be switched off.
 - Parked cars are not reported. An area to watch can be drawn for each camera.

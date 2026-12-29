@@ -29,7 +29,7 @@ Mọi NAS dùng **CPU Intel hoặc AMD (x86_64)** chạy **DSM 7.2 trở lên**.
 |---|---|---|
 | Synology CPU Intel có GPU tích hợp | DS224+, DS423+, DS220+, DS420+, DS720+, DS920+, DVA1622 | GPU Intel hoặc CPU |
 | Synology CPU AMD, hoặc Intel không có GPU | DS723+, DS923+, DS1522+, DS1621+, DS1821+ | CPU |
-| DVA3221 | | CPU, hoặc GPU Intel khi cài thêm [driver riêng](https://github.com/tiennguyenanh/dsm-intel-gpu) (bản thử nghiệm) |
+| DVA3221 | | CPU, hoặc GPU Intel khi cài thêm [driver riêng](https://github.com/tiennguyenanh/dsm-intel-gpu) |
 | Xpenology | Máy tính hay máy chủ tự ráp | CPU, hoặc GPU Intel (đời 5 đến 10) nếu bản DSM bạn chọn có driver i915 |
 | NAS dùng chip ARM | DS124, DS223, DS223j, DS423 | Không cài được |
 
@@ -116,7 +116,7 @@ Tám ngôn ngữ ngoài tiếng Việt và tiếng Anh là **bản dịch máy, 
 
 ## Nhận dạng
 Chạy bằng CPU, hoặc GPU Intel có sẵn trong CPU (đời 5 đến 10) nếu DSM có driver i915. GPU lỗi 2 lần liền thì tự về CPU;
-mỗi lần nạp đều kiểm tra bằng ảnh mẫu. DVA3221 và Xpenology nền denverton cần cài thêm [driver riêng](https://github.com/tiennguyenanh/dsm-intel-gpu), hiện là bản thử nghiệm; không có thì chạy bằng CPU. Nên khai địa chỉ **luồng phụ**: thiếu nó thì chỉ các khung hình khoá được kiểm tra.
+mỗi lần nạp đều kiểm tra bằng ảnh mẫu. DVA3221 và Xpenology nền denverton cần cài thêm [driver riêng](https://github.com/tiennguyenanh/dsm-intel-gpu), đến nay đã thử trên một máy; không có thì chạy bằng CPU. Nên khai địa chỉ **luồng phụ**: thiếu nó thì chỉ các khung hình khoá được kiểm tra.
 Xe đỗ yên không được báo; người thì chỉ cần có cử động. Có thể vẽ vùng theo dõi cho từng camera.
 Mô hình RF-DETR Nano, tự lùi về YOLOX-Tiny khi máy chậm (trên 350 ms mỗi hình).
 Mỗi lần nhìn gồm toàn cảnh, rồi phóng to tối đa một chỗ còn ngờ hoặc có cử động để xét lại trước khi quyết định.
