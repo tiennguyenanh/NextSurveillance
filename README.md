@@ -41,7 +41,7 @@ How many cameras fit depends on the CPU. When it is slow, the app changes to a l
 | **Live view** | 1, 4, 8 or 16 cameras on one screen, with sound and full screen. WebRTC for a short delay, HLS when the network blocks it |
 | **Recording** | Around the clock, only when something moves, only for people, vehicles or pets, or by hour and day of the week. The video is stored as the camera sends it, so it costs little CPU and loses no quality |
 | **Smart detection** | People, cars, bikes and pets, with boxes and labels on live and recorded video. Runs on the CPU or on the Intel GPU inside it. No subscription |
-| **It learns** | Tell it when it was wrong, and that camera does better from then on |
+| **It learns, camera by camera** | Press Correct or fix the kind of an event, and that camera makes fewer of the same mistakes. [How it works](#it-learns-from-your-answers) |
 | **Areas to watch** | Draw on the picture where detection should look |
 | **Events** | A list with pictures. Filter by camera, kind and day, and one click plays the moment |
 | **Playback** | Hourly timeline, next and previous event, change of speed, clips to download |
@@ -55,6 +55,19 @@ How many cameras fit depends on the CPU. When it is slow, the app changes to a l
 ![Events](images/events.jpg)
 
 ![Playback](images/playback.jpg)
+
+## It learns from your answers
+Every camera sees something different: a cat close to the lens, washing on a line, a toy car in the yard. So each camera learns on its own, from what you tell it.
+
+1. Open an event and press **Correct**, or choose what it really was: person, bike, car, pet, or **Nothing there**. The app also shows a few pictures it is unsure about; you may skip them.
+2. After at least two answers that agree, that camera adjusts itself:
+   - it tells people and pets apart better in its own view
+   - it stops reporting the same mistake in the same place, such as a coat on a hook taken for a person. Somebody who walks up to that place from elsewhere is still reported
+3. The correction also shows in the list of events.
+
+One wrong tap changes nothing, and a limit is not moved when that would lose a person you had confirmed. You can take back what a camera has learned with **Forget what was learned**. Answers stay on your NAS and are not sent anywhere.
+
+What it does not do: it does not retrain the recognition model, learn new kinds of objects or recognise who somebody is.
 
 ## Coming later
 - **Mobile app** (next)

@@ -41,7 +41,7 @@ Chạy được bao nhiêu camera tuỳ CPU. Máy chậm thì app tự chuyển 
 | **Xem trực tiếp** | 1, 4, 8 hoặc 16 camera trên một màn hình, có tiếng, có toàn màn hình. Dùng WebRTC để trễ ít, mạng chặn thì tự chuyển sang HLS |
 | **Ghi hình** | Liên tục 24/7, khi có chuyển động, chỉ khi có người, xe hay vật nuôi, hoặc theo giờ và ngày trong tuần. Lưu nguyên hình camera gửi về nên tốn ít CPU, không giảm chất lượng |
 | **Nhận dạng thông minh** | Người, ô tô, xe máy, xe đạp và vật nuôi, có khung và nhãn khi xem trực tiếp lẫn xem lại. Chạy bằng CPU hoặc GPU Intel có sẵn trong CPU. Không thu phí thuê bao |
-| **Biết học** | Chỉ cho app chỗ nhận sai, camera đó sẽ nhận đúng hơn từ lần sau |
+| **Tự học theo từng camera** | Bấm Đúng hoặc sửa loại của sự kiện, camera đó sẽ bớt lặp lại lỗi cũ. [Cách hoạt động](#tự-học-từ-xác-nhận-của-bạn) |
 | **Vùng theo dõi** | Vẽ ngay trên hình chỗ cần để ý |
 | **Sự kiện** | Danh sách có ảnh, lọc theo camera, loại và ngày, bấm một cái là xem đúng lúc đó |
 | **Xem lại** | Thanh thời gian từng giờ, nhảy tới sự kiện trước/sau, đổi tốc độ, tải đoạn phim |
@@ -55,6 +55,19 @@ Chạy được bao nhiêu camera tuỳ CPU. Máy chậm thì app tự chuyển 
 ![Sự kiện](images/events.jpg)
 
 ![Xem lại](images/playback.jpg)
+
+## Tự học từ xác nhận của bạn
+Mỗi camera nhìn một cảnh khác nhau: con mèo sát ống kính, dây phơi quần áo, xe đồ chơi ngoài sân. Vì vậy từng camera học riêng, theo điều bạn chỉ cho nó.
+
+1. Mở một sự kiện rồi bấm **Đúng**, hoặc chọn lại cho đúng: người, xe hai bánh, ô tô, vật nuôi, hay **Không có gì**. App cũng đưa ra vài hình nó chưa chắc để hỏi bạn, bỏ qua cũng được.
+2. Khi có ít nhất hai câu trả lời giống nhau, camera đó tự điều chỉnh:
+   - phân biệt người với vật nuôi tốt hơn trong khung cảnh của nó
+   - thôi báo cùng một lỗi ở cùng một chỗ, ví dụ áo treo trên móc bị nhận thành người. Ai đi từ nơi khác tới chỗ đó vẫn được báo
+3. Danh sách sự kiện cũng hiện theo loại bạn đã sửa.
+
+Lỡ bấm nhầm một lần thì không ảnh hưởng gì, và app không đổi ngưỡng nếu việc đó làm sót người bạn đã xác nhận. Muốn camera quên hết thì bấm **Xoá phần đã học**. Câu trả lời nằm trên NAS của bạn, không gửi đi đâu.
+
+Những gì phần này không làm: không huấn luyện lại mô hình nhận dạng, không học loại vật mới, không nhận ra người đó là ai.
 
 ## Sắp ra mắt
 - **Ứng dụng di động** (làm trước)
