@@ -1,0 +1,1 @@
+{ ".url": { "NextSurveillance.App": { "type": "url", "icon": "images/icon_{0}.png", "title": "NextSurveillance", "desc": "NextSurveillance", "protocol": "http", "port": "5678", "url": "/", "allUsers": false } } }

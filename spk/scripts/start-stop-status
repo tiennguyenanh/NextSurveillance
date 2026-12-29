@@ -1,0 +1,30 @@
+#!/bin/sh
+# Runs as the package's own unprivileged user.
+DEST="${SYNOPKG_PKGDEST:-/var/packages/NextSurveillance/target}"
+VAR="${SYNOPKG_PKGVAR:-/var/packages/NextSurveillance/var}"
+PIDF="$VAR/nextsurv.pid"
+LOG="$VAR/nextsurv.log"
+running() { [ -s "$PIDF" ] && P=$(cat "$PIDF") && [ "$(readlink "/proc/$P/exe" 2>/dev/null)" = "$(readlink -f "$DEST/bin/nextsurv")" ]; }
+case "$1" in
+start)
+    running && exit 0
+    REC=/var/packages/NextSurveillance/shares/NextSurveillance
+    [ -d "$REC" ] || { echo "Shared folder NextSurveillance not found / Không thấy thư mục chia sẻ NextSurveillance" >>"${SYNOPKG_TEMP_LOGFILE:-/dev/null}"; exit 1; }
+    umask 027
+    NS_VAR="$VAR" NS_REC="$REC/recordings" NS_EVENTS="$VAR/events" NS_HOME="$DEST" NS_UI="$DEST/ui/config" NS_MTX="$DEST/bin/mediamtx" NS_LOG="$LOG" \
+        "$DEST/bin/nextsurv" >>"$LOG" 2>&1 </dev/null &
+    echo $! >"$PIDF"
+    sleep 2
+    running || { tail -n 2 "$LOG" >>"${SYNOPKG_TEMP_LOGFILE:-/dev/null}"; exit 1; }
+    ;;
+stop)
+    running || exit 0
+    kill "$P"
+    n=0; while running && [ $n -lt 15 ]; do sleep 1; n=$((n+1)); done
+    running && kill -9 "$P"
+    rm -f "$PIDF"
+    ;;
+status) running && exit 0; [ -f "$PIDF" ] && exit 1; exit 3 ;;
+log) echo "$LOG" ;;
+esac
+exit 0

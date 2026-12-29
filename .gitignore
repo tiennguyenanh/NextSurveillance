@@ -1,0 +1,8 @@
+target/
+detector/.cargo/
+dist/
+vendor/*
+!vendor/README.md
+!vendor/ffmpeg/
+vendor/ffmpeg/*
+!vendor/ffmpeg/build.sh

@@ -1,0 +1,21 @@
+name: Bug / Lỗi
+description: Something does not work / Có gì đó không chạy
+body:
+  - type: markdown
+    attributes:
+      value: Please remove passwords, camera addresses and pictures of people. / Xin xoá mật khẩu, địa chỉ camera và hình người khác.
+  - type: input
+    id: version
+    attributes: { label: "App version / Phiên bản app", placeholder: "0.2.38" }
+    validations: { required: true }
+  - type: input
+    id: nas
+    attributes: { label: "NAS model and DSM version / Đời NAS và bản DSM", placeholder: "DS920+, DSM 7.2.2" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: "What happened, and what did you expect? / Chuyện gì xảy ra, bạn mong thế nào?" }
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes: { label: "Log / Nhật ký", render: text }
